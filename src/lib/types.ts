@@ -1055,3 +1055,32 @@ export type ProfessionRecipeOverview = {
   itemsLoaded: boolean;
   catalog: ProfessionCatalogInfo;
 };
+
+/* ===================== Uso da máquina ===================== */
+
+/** Números do host onde o painel roda; ver src/lib/machine-usage.ts. */
+export type MachineUsage = {
+  medidoEm: string;
+  plataforma: string;
+  uptimeSegundos: number;
+  cpu: {
+    nucleos: number;
+    usoPercent: number;
+    /** Média de carga de 1, 5 e 15 min. Só no Linux; fora dele, null. */
+    carga: number[] | null;
+  };
+  memoria: {
+    totalBytes: number;
+    disponivelBytes: number;
+    usoPercent: number;
+    /** true quando veio do os.freemem(), que ignora o cache reaproveitável. */
+    estimado: boolean;
+  };
+  disco: {
+    caminho: string;
+    totalBytes: number;
+    livreBytes: number;
+    usoPercent: number;
+    disponivel: boolean;
+  };
+};

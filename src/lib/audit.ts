@@ -81,7 +81,14 @@ type ProfessionAuditEntry = {
   details?: Record<string, unknown>;
 };
 
-type AuditEntry = ProfessionAuditEntry | BattlePassAuditEntry | CharacterAuditEntry |ServerAuditEntry | ItemAuditEntry | SkillAuditEntry | MailPackageAuditEntry | DropAuditEntry | MobSkillAuditEntry | RecipeAuditEntry;
+type AccountApprovalAuditEntry = {
+  administrator: string;
+  action: "accounts.approve";
+  target: string;
+  details: Record<string, unknown>;
+};
+
+type AuditEntry = AccountApprovalAuditEntry | ProfessionAuditEntry | BattlePassAuditEntry | CharacterAuditEntry |ServerAuditEntry | ItemAuditEntry | SkillAuditEntry | MailPackageAuditEntry | DropAuditEntry | MobSkillAuditEntry | RecipeAuditEntry;
 
 export async function writeAuditLog(entry: AuditEntry) {
   const auditDirectory = path.join(process.cwd(), "data");

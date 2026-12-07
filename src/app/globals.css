@@ -2180,3 +2180,36 @@ button.overviewStat:hover { transform: translateY(-2px); border-color: rgba(255,
   .crashSplit { grid-template-columns: 1fr; }
   .crashList { max-height: 220px; }
 }
+
+/* ===================== Uso da máquina ===================== */
+
+/* Reaproveita .overviewStat e .overviewStatText dos cartões do topo: o medidor nasce com o
+   mesmo ícone, rótulo e número grande, e só acrescenta a barra. */
+.machinePanel { display: grid; gap: 16px; }
+.machineHeader { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.machineHeader h2 { margin: 4px 0 0; font-size: 20px; }
+.machineMeta { color: var(--muted); font-family: var(--font-mono); font-size: 10px; }
+.machineMeta b { color: var(--faint); font-weight: 400; }
+.machineLoading { display: flex; align-items: center; gap: 10px; min-height: 60px; color: var(--muted); font-size: 11px; }
+
+.machineStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.machineStat { min-height: 0; }
+/* A coluna de texto cresce para ocupar o cartão: sem isto ela para na largura do detalhe, e a
+   barra de cada medidor terminaria num ponto diferente. */
+.machineStat .overviewStatText { flex: 1 1 auto; }
+/* A barra entra entre o número e o detalhe, e o gap do .overviewStatText já a separa. */
+.machineBar { display: block; overflow: hidden; width: 100%; height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); }
+/* A transição acompanha a leitura de 5 em 5 segundos: a barra desliza em vez de pular. */
+.machineBar i { display: block; height: 100%; border-radius: 99px; background: var(--green); transition: width .6s ease, background .6s ease; }
+.machineStat.atencao .machineBar i { background: var(--gold); }
+.machineStat.critico .machineBar i { background: var(--red); }
+.machineStat.atencao { border-color: rgba(255,193,7,.35); }
+.machineStat.critico { border-color: rgba(var(--accent-rgb), 0); border-color: color-mix(in srgb, var(--red) 45%, transparent); }
+.machineStat.atencao .overviewStatText strong { color: var(--gold); }
+.machineStat.critico .overviewStatText strong { color: var(--red); }
+/* Marca do aviso de medida estimada; o texto inteiro fica no title. */
+.machineStat em u { color: var(--faint); cursor: help; text-decoration: none; }
+
+@media (max-width: 860px) {
+  .machineStats { grid-template-columns: 1fr; }
+}

@@ -10,6 +10,7 @@ import { ItemCatalogPanel } from "@/components/item-catalog-panel";
 import { SkillCatalogPanel } from "@/components/skill-catalog-panel";
 import { SkillTreePanel } from "@/components/skill-tree-panel";
 import { MobCatalogPanel } from "@/components/mob-catalog-panel";
+import { MachinePanel } from "@/components/machine-panel";
 import { RecipePanel } from "@/components/recipe-panel";
 import { ProfessionRecipePanel } from "@/components/profession-recipe-panel";
 import { BattlePassPanel } from "@/components/battle-pass-panel";
@@ -18,6 +19,7 @@ import { AdminMailEditor, VipGroupMailEditor } from "@/components/admin-mail-edi
 import { DeliveryHistoryPanel } from "@/components/delivery-history-panel";
 import { CrashReportPanel } from "@/components/crash-report-panel";
 import { Pagination } from "@/components/pagination";
+import { AccountApprovalButton } from "@/components/account-approval-button";
 
 import type {
   AccountsResponse,
@@ -277,7 +279,7 @@ export function AdminDashboard({ administrator, maxCharacterLevel }: Props) {
         {section.note && <div className="safetyCard"><Icon name="shield" size={20} /><div><strong>{section.note.title}</strong><small>{section.note.text}</small></div></div>}
       </section>
 
-      {activeView === "overview" ? <><PlayersOverview key={overviewVersion} onAccounts={(state = "all", level = "all") => { setVipState(state); setVipLevel(level); setPage(1); setSearch(""); setDraftSearch(""); setActiveView("players"); }} onRenew={account => setVipEditing({ account, renew: true })} onBulkMail={(level, integrations) => { setGroupMailLevel(level); setGroupMailIntegrations(integrations); }} />{actionMessage && <div className="successBanner" role="status">{actionMessage}</div>}</> : activeView === "players" ? <section className="contentPanel">
+      {activeView === "overview" ? <><MachinePanel /><PlayersOverview key={overviewVersion} onAccounts={(state = "all", level = "all") => { setVipState(state); setVipLevel(level); setPage(1); setSearch(""); setDraftSearch(""); setActiveView("players"); }} onRenew={account => setVipEditing({ account, renew: true })} onBulkMail={(level, integrations) => { setGroupMailLevel(level); setGroupMailIntegrations(integrations); }} />{actionMessage && <div className="successBanner" role="status">{actionMessage}</div>}</> : activeView === "players" ? <section className="contentPanel">
         <form className="searchBar" onSubmit={submitSearch}>
           <div className="searchInputWrap">
             <span aria-hidden="true">⌕</span>
@@ -320,6 +322,12 @@ export function AdminDashboard({ administrator, maxCharacterLevel }: Props) {
                   <span className="chevron">⌄</span>
                 </summary>
                 <div className="accountDetails">
+                  {account.status === "pending" && <div className="vipAccountActions">
+                    <span>Aguardando sua aprovação para entrar no beta.</span>
+                    <AccountApprovalButton accountId={account.accountId} onError={setError} onApproved={(message) => {
+                      setActionMessage(message); void loadAccounts();
+                    }} />
+                  </div>}
                   <div className="vipAccountActions"><span>Validade VIP: <strong>{account.vip === 0 ? "Sem VIP" : data.vipExpirySupported ? vipDate(account.vipExpiresAt) : "Indisponível neste banco"}</strong></span><button className="mailVipButton" disabled={!(data.integrations.mail || data.integrations.cashShop)} title={data.integrations.mail || data.integrations.cashShop ? undefined : "O QueryServer do MDBO ainda não entrega itens enviados pelo painel (correio e Cash Shop)"} onClick={() => setMailingAccount(account)}>✉ Enviar item</button><button className="secondaryButton" onClick={() => setVipEditing({ account, renew: false })}>Gerenciar VIP</button>{data.vipExpirySupported && <button className="secondaryButton" onClick={() => setVipEditing({ account, renew: true })}>Renovar VIP</button>}</div>
                   <div className="accountFacts">
                     <span>Último login <strong>{formatDate(account.lastLogin)}</strong></span>
